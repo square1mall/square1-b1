@@ -85,14 +85,18 @@
   /* ⭐ 카드 글씨 전체를 위/아래로 이동 */
   --category-content-top:-10px;
 
-  /* 카테고리 카드 배경색 - 여기의 색상 코드만 바꾸면 됩니다 */
-  --event-bg-1:#4289e0;
-  --event-bg-2:#0e3059;
-  --brand-bg-1:#19424d;
-  --brand-bg-2:#10191c;
-  --life-bg-1:#604722;
-  --life-bg-2:#17120d;
+/* ⭐ 카테고리 카드 배경 색상 */
+/* EVENT - LILAC */
+--event-bg-1:#A2A1D6;
+--event-bg-2:#6D6BB0;
 
+/* BRAND - AQUA */
+--brand-bg-1:#80B9B5;
+--brand-bg-2:#4C9290;
+
+/* FLOOR GUIDE - DUSTY ROSE */
+--life-bg-1:#D8A5A0;
+--life-bg-2:#B9797B;
 
   /* =========================================================
      ⭐ B1 FLOOR GUIDE 수정 영역
