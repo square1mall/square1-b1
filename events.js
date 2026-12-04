@@ -610,24 +610,29 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
   if (originalCount <= 1) return;
 
   let raf = null;
-  let paused = false;
   let dragging = false;
-  let pointerInside = false;
+  let hoverPaused = false;
+  let windowFocused = true;
+  let manualPaused = false;
   let startX = 0;
   let startScroll = 0;
   let lastTime = performance.now();
   let loopWidth = 0;
+  let manualResumeTimer = null;
 
-  // PC 자동 이동 속도(px/초)
+  // PC 자동 이동 속도(px/초) — 기존 속도 유지
   const speed = 36;
 
   function isDesktop() {
     return window.matchMedia('(min-width: 768px)').matches;
   }
 
+  function canAutoPlay() {
+    return isDesktop() && !hoverPaused && !dragging && !manualPaused &&
+      windowFocused && document.visibilityState !== 'hidden';
+  }
+
   function measureLoopWidth() {
-    // 첫 번째 원본 카드부터 첫 번째 복제 카드까지의 거리가
-    // 원본 카드 한 묶음의 정확한 이동 거리입니다.
     const firstCard = track.children[0];
     const firstClone = track.children[originalCount];
     if (!firstCard || !firstClone) return 0;
@@ -638,8 +643,6 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
     loopWidth = measureLoopWidth();
     if (loopWidth <= 0) return;
 
-    // 한 묶음 + 화면 너비 이상의 복제 영역을 항상 확보합니다.
-    // 원본 카드만 복제하므로 복제본이 다시 복제되는 일은 없습니다.
     const originals = Array.from(track.children).slice(0, originalCount);
     const minimumTrackWidth = loopWidth * 2 + viewport.clientWidth;
     let safety = 0;
@@ -660,19 +663,18 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
       loopWidth = measureLoopWidth();
       if (loopWidth <= 0) return;
     }
-
-    // 복제된 카드 묶음 구간에서 원본 묶음의 동일 위치로 순환시킵니다.
-    // 모듈로 정규화해 빠른 드래그/화살표 이동에도 끝에 걸리지 않습니다.
     if (viewport.scrollLeft >= loopWidth || viewport.scrollLeft < 0) {
       viewport.scrollLeft = ((viewport.scrollLeft % loopWidth) + loopWidth) % loopWidth;
     }
   }
 
-  function resumeIfPossible() {
-    if (!pointerInside && !dragging && isDesktop() && document.visibilityState !== 'hidden') {
-      paused = false;
-      lastTime = performance.now();
+  function clearManualPause() {
+    manualPaused = false;
+    if (manualResumeTimer !== null) {
+      window.clearTimeout(manualResumeTimer);
+      manualResumeTimer = null;
     }
+    lastTime = performance.now();
   }
 
   function moveOne(direction) {
@@ -681,12 +683,13 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
     const gap = parseFloat(getComputedStyle(track).gap) || 0;
     const amount = first.getBoundingClientRect().width + gap;
 
-    paused = true;
+    manualPaused = true;
+    if (manualResumeTimer !== null) window.clearTimeout(manualResumeTimer);
     viewport.scrollTo({ left: viewport.scrollLeft + direction * amount, behavior: 'smooth' });
-    window.setTimeout(() => {
+    manualResumeTimer = window.setTimeout(() => {
       normalizeScroll();
-      resumeIfPossible();
-    }, 550);
+      clearManualPause();
+    }, 600);
   }
 
   const prev = shell.querySelector('.event-carousel-prev');
@@ -698,25 +701,21 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
     const dt = Math.min(50, now - lastTime) / 1000;
     lastTime = now;
 
-    if (isDesktop() && !paused && !dragging && document.visibilityState !== 'hidden') {
+    if (canAutoPlay()) {
       viewport.scrollLeft += speed * dt;
       normalizeScroll();
     }
     raf = requestAnimationFrame(tick);
   }
 
-  // 기존 동작 유지: PC에서 마우스를 올리면 잠시 멈추고 벗어나면 재개합니다.
-  viewport.addEventListener('pointerenter', event => {
-    if (event.pointerType === 'mouse' && isDesktop()) {
-      pointerInside = true;
-      paused = true;
-    }
+  // 마우스 진입/이탈은 mouse 이벤트로 별도 관리해 브라우저별
+  // PointerEvent.pointerType 차이에 영향을 받지 않도록 합니다.
+  viewport.addEventListener('mouseenter', () => {
+    if (isDesktop()) hoverPaused = true;
   });
-  viewport.addEventListener('pointerleave', event => {
-    if (event.pointerType === 'mouse') {
-      pointerInside = false;
-      resumeIfPossible();
-    }
+  viewport.addEventListener('mouseleave', () => {
+    hoverPaused = false;
+    lastTime = performance.now();
   });
 
   viewport.addEventListener('mousedown', event => {
@@ -725,7 +724,6 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
     startX = event.clientX;
     startScroll = viewport.scrollLeft;
     viewport.classList.add('is-dragging');
-    paused = true;
   });
   window.addEventListener('mousemove', event => {
     if (!dragging) return;
@@ -736,17 +734,18 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
     if (!dragging) return;
     dragging = false;
     viewport.classList.remove('is-dragging');
-    resumeIfPossible();
+    lastTime = performance.now();
   });
 
-  window.addEventListener('blur', () => { paused = true; });
-  window.addEventListener('focus', resumeIfPossible);
+  window.addEventListener('blur', () => {
+    windowFocused = false;
+  });
+  window.addEventListener('focus', () => {
+    windowFocused = true;
+    lastTime = performance.now();
+  });
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'hidden') paused = true;
-    else {
-      resumeIfPossible();
-      lastTime = performance.now();
-    }
+    lastTime = performance.now();
   });
 
   // 모바일은 기존처럼 자동 이동 없이 터치 스와이프를 유지합니다.
@@ -763,10 +762,7 @@ function setupEventCarousel(viewport, track, originalCount, shell) {
   }
 
   startLoop();
-  window.addEventListener('resize', () => {
-    // 화면 크기 변경으로 카드 폭/간격이 달라져도 반복 기준을 다시 계산합니다.
-    startLoop();
-  });
+  window.addEventListener('resize', startLoop);
 }
 
 // [FUNCTION 04] B1 BRAND — 브랜드 로고 슬라이드
