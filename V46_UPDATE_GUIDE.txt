@@ -1,0 +1,9 @@
+THE GREAT SQUARE1 B1 - V46 UPDATE
+
+수정 사항
+- FLOOR GUIDE의 PC 그리드 비율과 간격을 포인트센터 섹션과 동일하게 통일했습니다.
+- 두 섹션 모두 grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr) 및 gap: clamp(32px,5vw,76px)를 사용합니다.
+- 모바일은 기존 단일 컬럼 구성을 유지합니다.
+
+원인
+V45의 @media(min-width:768px) 안에서 FLOOR GUIDE만 .8fr 1.2fr / gap 50px로 다시 지정되어, 포인트센터(.88fr 1.12fr)보다 지도 프레임이 넓어졌습니다. 해당 덮어쓰기 값을 통일했습니다.

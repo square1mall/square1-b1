@@ -47,7 +47,7 @@
   --hero-btn-top:0px;
 
   /* ⭐ NOW AT B1 / 지금, B1에서는 */
-  --now-eyebrow-size:clamp(12px,1.1vw,13px);
+  --now-eyebrow-size:clamp(12px,1.1vw,16px);
   --now-eyebrow-font:"Space Grotesk";
   --now-eyebrow-spacing:0.12em;
   --now-eyebrow-color:#ffffff;
@@ -76,7 +76,7 @@
   --category-sub-top:-5px;
 
   /* 카드의 설명: 지금 진행 중인 이벤트 / B1 신규 브랜드 알아보기 / 쇼핑 & 라이프스타일 */
-  --category-desc-size:clamp(11px,1.2vw,13px);
+  --category-desc-size:clamp(11px,1.2vw,16px);
   --category-desc-font:"Noto Sans KR";
   --category-desc-spacing:-0.02em;
   --category-desc-color:#d5d7dc;
@@ -98,12 +98,13 @@
 --life-bg-1:#D8A5A0;
 --life-bg-2:#B9797B;
 
+
   /* =========================================================
      ⭐ B1 FLOOR GUIDE 수정 영역
      ========================================================= */
 
   /* FLOOR GUIDE 설명 글씨 */
-  --floor-desc-size:clamp(11px,1.1vw,12px);
+  --floor-desc-size:clamp(11px,1.1vw,16px);
   --floor-desc-line-height:1.6;
 
   /* FLOOR MAP 버튼 글씨 */
@@ -120,7 +121,7 @@
   --event-section-padding-bottom:90px;
 
   /* 상단 작은 영문: EVENT & PROMOTION */
-  --event-heading-eyebrow-size:clamp(12px,1.1vw,13px);
+  --event-heading-eyebrow-size:clamp(12px,1.1vw,16px);
   --event-heading-eyebrow-font:"Space Grotesk";
   --event-heading-eyebrow-weight:600;
   --event-heading-eyebrow-spacing:0.08em;
@@ -326,42 +327,20 @@ a{color:inherit;text-decoration:none}
 .event-list{display:grid;gap:var(--event-card-gap)}.event-card{display:grid;grid-template-columns:40% 1fr auto;min-height:112px;background:var(--event-card-bg);color:#15171a;border-radius:var(--event-card-radius);overflow:hidden;align-items:center}.event-card img{width:100%;height:100%;min-height:112px;object-fit:var(--event-thumb-fit);object-position:var(--event-thumb-x) var(--event-thumb-y);background:var(--event-image-bg)}.event-card-text{padding:var(--event-text-padding-top) var(--event-text-padding-right) var(--event-text-padding-bottom) var(--event-text-padding-left);transform:translate(var(--event-text-left),var(--event-text-top))}.event-card-text small{color:var(--event-card-label-color);font-family:var(--event-card-label-font);font-size:var(--event-card-label-size);font-weight:var(--event-card-label-weight);letter-spacing:var(--event-card-label-spacing);display:block;transform:translate(var(--event-card-label-left),var(--event-card-label-top))}.event-card-text h3{font-size:var(--event-card-title-size);line-height:1.3;margin:4px 0;color:var(--event-card-title-color);font-family:var(--event-card-title-font);font-weight:var(--event-card-title-weight);letter-spacing:var(--event-card-title-spacing);transform:translate(var(--event-card-title-left),var(--event-card-title-top))}.event-card-text p{margin:0;color:var(--event-card-date-color);font-family:var(--event-card-date-font);font-size:var(--event-card-date-size);font-weight:var(--event-card-date-weight);letter-spacing:var(--event-card-date-spacing);transform:translate(var(--event-card-date-left),var(--event-card-date-top))}.event-card>b{margin-right:10px;width:var(--event-card-arrow-size);height:var(--event-card-arrow-size);border-radius:50%;background:var(--event-card-arrow-bg);color:var(--event-card-arrow-color);display:grid;place-items:center;font-size:calc(var(--event-card-arrow-size) * .48);line-height:1}
 .brand-scroller{display:flex;gap:9px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.brand-scroller::-webkit-scrollbar{display:none}.brand-card{min-width:140px;height:125px;border-radius:15px;background:#f4f4f1;overflow:hidden}.brand-card img{width:100%;height:100%;object-fit:cover;background:#eee}
 .floor-section{background:#111418}.floor-section .desc{color:#a7abb1;font-size:var(--floor-desc-size);line-height:var(--floor-desc-line-height);margin:0 0 22px}.floor-section .outline-btn{font-size:var(--floor-btn-size)}.
-/* ⭐ B1 FLOOR MAP - PC / MOBILE */
-.floor-map{
-  margin-top:28px;
-  width:100%;
-  max-width:900px;
-  margin-left:auto;
-  margin-right:auto;
-  border-radius:20px;
-  overflow:hidden;
-  background:#171a1e;
+/* FLOOR GUIDE와 포인트센터 지도 프레임 너비 통일 */
+.floor-section{
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(32px,5vw,76px);
 }
-
-.floor-map picture{
-  display:block;
-  width:100%;
-}
-
-.floor-map img{
-  display:block;
-  width:100%;
-  height:auto;
-  object-fit:contain;
-  background:#171a1e;
-}
-
-/* 모바일 이미지 */
-@media(max-width:767px){
-  .floor-map{
-    max-width:100%;
-  }
-}
-.closing{padding:80px 20px 110px;text-align:center;background:#08090b}.closing h2{font-size:28px;margin-bottom:30px}.closing-links{display:grid;text-align:left}.closing-links a{display:flex;justify-content:space-between;padding:15px 2px;border-top:1px solid rgba(255,255,255,.12);font:600 10px "Space Grotesk"}.closing-links a:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
+.floor-section .floor-copy{min-width:0}
+.floor-section .service-center-map{width:100%;min-width:0;box-sizing:border-box}
+.closing{padding:80px 20px 110px;text-align:center;background:#08090b}.closing h2{font-size:28px;margin-bottom:30px}.closing-links{display:grid;text-align:left}.closing-links a{display:flex;justify-content:space-between;padding:15px 2px;border-top:1px solid rgba(255,255,255,.12);font:600 13px "Space Grotesk"}.closing-links a:last-child{border-bottom:1px solid rgba(255,255,255,.12)}
 footer{padding:25px 20px 90px;color:#686d74;background:#08090b;font-size:8px;display:flex;justify-content:space-between}.mobile-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;height:64px;background:rgba(8,9,11,.95);backdrop-filter:blur(18px);border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(5,1fr)}.mobile-nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8d9299;font:600 7px "Space Grotesk"}.mobile-nav a span{font-size:16px}.mobile-nav a.active{color:#fff}
 
 @media(min-width:768px){
-  .hero{height:var(--pc-height)}.hero-image{background-position:var(--pc-x) var(--pc-y);background-size:cover}.hero-content{padding-left:48px}.topbar{padding:28px 48px}.top-great-logo{width:min(26vw,var(--great-logo-width))}.section{padding:90px 48px}.section h2{font-size:var(--now-title-size)}.event-list{grid-template-columns:repeat(3,1fr)}.event-card{display:block}.event-card img{width:100%;height:var(--event-image-height);min-height:0}.event-card>b{display:grid}.brand-card{min-width:220px;height:180px}.floor-section{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px;align-items:center}.floor-map{margin-top:0}.mobile-nav{display:none}
+  .hero{height:var(--pc-height)}.hero-image{background-position:var(--pc-x) var(--pc-y);background-size:cover}.hero-content{padding-left:48px}.topbar{padding:28px 48px}.top-great-logo{width:min(26vw,var(--great-logo-width))}.section{padding:90px 48px}.section h2{font-size:var(--now-title-size)}.event-list{grid-template-columns:repeat(3,1fr)}.event-card{display:block}.event-card img{width:100%;height:var(--event-image-height);min-height:0}.event-card>b{display:grid}.brand-card{min-width:220px;height:180px}.floor-section{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(32px,5vw,76px);align-items:center}.floor-map{margin-top:0}.mobile-nav{display:none}
 }
 
 
@@ -878,3 +857,199 @@ footer{padding:25px 20px 90px;color:#686d74;background:#08090b;font-size:8px;dis
 .floor-map picture,.floor-map picture source{display:block}
 .floor-map img{width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center}
 @media(max-width:767px){.floor-map{max-width:100%;border-radius:14px}.floor-map img{height:auto}}
+
+
+/* =========================================================
+   V44 UPDATE — 메인 슬로우 줌 / 크로스페이드 / 정보 위젯
+   ========================================================= */
+.hero-slide{
+  transition:opacity 1.15s ease, visibility 1.15s ease;
+}
+.hero-slide[data-type="image"].is-active .hero-media{
+  animation:heroSlowZoom 6s ease-out both;
+  transform-origin:center center;
+}
+@keyframes heroSlowZoom{
+  from{transform:scale(1);}
+  to{transform:scale(1.065);}
+}
+.hero-content.is-revealing{
+  animation:heroContentReveal 2s cubic-bezier(.2,.65,.25,1) both;
+}
+@keyframes heroContentReveal{
+  from{opacity:0;transform:translate3d(0,16px,0);}
+  to{opacity:1;transform:translate3d(0,0,0);}
+}
+
+/* 우측 상단 영업시간 / 동춘동 날씨 */
+.hero-info-widget{
+  position:absolute;
+  z-index:6;
+  top:30px;
+  right:48px;
+  width:252px;
+  padding:19px 20px 17px;
+  color:#fff;
+  background:rgba(12,15,19,.58);
+  border:1px solid rgba(255,255,255,.24);
+  border-radius:13px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 30px rgba(0,0,0,.12);
+}
+.widget-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.widget-eyebrow{font:600 11px/1.3 "Space Grotesk",sans-serif;letter-spacing:.09em;color:rgba(255,255,255,.78)}
+.business-status{font:600 8px/1 "Space Grotesk",sans-serif;letter-spacing:.06em;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:20px;padding:5px 7px}
+.business-status.is-open{background:rgba(91,164,125,.28);border-color:rgba(165,225,190,.65)}
+.business-status.is-closed{background:rgba(120,120,120,.22)}
+.business-hours-time{
+  display:flex;
+  align-items:baseline;
+  margin-top:10px;
+  font-family:"Space Grotesk",sans-serif;
+  white-space:nowrap;
+  letter-spacing:-.045em;
+}
+
+.business-hours-time .time-period{
+  font-size:12px;
+  font-weight:500;
+  margin-right:3px;
+}
+
+.business-hours-time .time-number{
+  font-size:22px;
+  font-weight:600;
+}
+
+.business-hours-time i{
+  font-size:16px;
+  font-style:normal;
+  font-weight:400;
+  opacity:.7;
+  padding:0 5px;
+}.widget-subcopy{display:block;margin-top:5px;font-size:11px;color:rgba(255,255,255,.7)}
+.widget-divider{height:1px;background:rgba(255,255,255,.2);margin:15px 0 16px}
+.weather-location{font-size:9px;color:rgba(255,255,255,.68);white-space:nowrap}
+.weather-main{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:35px}
+.weather-symbol{font-size:25px;line-height:1}
+.weather-temperature{font:600 27px/1 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.weather-description{font-size:11px;color:rgba(255,255,255,.88)}
+.weather-range{display:flex;gap:12px;margin-top:7px;font-size:9px;color:rgba(255,255,255,.7)}
+.weather-range b{font-weight:600;color:#fff;margin-left:3px}
+
+/* 포인트센터 / 사은행사장 이전 안내 */
+.service-center-section{
+  display:grid;
+  grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);
+  align-items:center;
+  gap:clamp(32px,5vw,76px);
+  background:#171b20;
+}
+.service-center-copy{min-width:0}
+.service-change-label{
+  display:inline-block;
+  margin:0 0 16px;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:30px;
+  font:600 11px/1 "Space Grotesk",sans-serif;
+  letter-spacing:.09em;
+  color:#fff;
+}
+.service-center-copy h2{margin:0 0 14px!important;font-size:clamp(25px,2.5vw,34px)!important;line-height:1.25!important}
+.service-intro{margin:0 0 27px;color:#c0c5cb;font-size:16px;line-height:1.8;word-break:keep-all}
+.service-hours-group{display:grid;gap:18px}
+.service-info-block,.service-location-block,.service-uses-block{padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.13)}
+.service-info-label{display:block;margin-bottom:7px;font:600 11px/1.2 "Space Grotesk",sans-serif;letter-spacing:.1em;color:#aab2bc}
+.service-info-block h3,.service-location-block h3,.service-uses-block h3{margin:0 0 7px;color:#fff;font-size:20px;font-weight:600}
+.service-info-block p,.service-location-block p{margin:0;color:#d2d6da;font-size:16px;line-height:1.7}
+.service-info-block p strong,.service-location-block p strong{color:#fff;font-weight:700}
+.service-info-block small{display:block;margin-top:4px;color:#969da5;font-size:14px}
+.service-location-block,.service-uses-block{margin-top:17px}
+.service-uses-block ul{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 0;padding:0;list-style:none}
+.service-uses-block li{
+padding:8px 11px;
+border:1px solid rgba(255,255,255,.2);
+border-radius:30px;color:#e6e8ea;font-size:16px}
+.service-notice{margin:18px 0 0;color:#969da5;font-size:13px;line-height:1.6}
+.service-center-map{min-width:0;padding:16px;background:#f0f1ef;border-radius:15px;color:#222}
+.service-map-heading{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px;font:600 9px/1.2 "Space Grotesk",sans-serif;letter-spacing:.08em;color:#5b6269}
+.service-center-map picture{display:block;width:100%;overflow:hidden;border-radius:8px;background:#fff}
+.service-center-map img{display:block;width:100%;height:auto;object-fit:contain}
+.service-map-caption{margin:10px 2px 0;color:#5e656b;font-size:10px}
+
+/* 모바일 정보 위젯 및 서비스 안내 */
+@media(max-width:899px){
+  .hero-info-widget{
+    top:82px;
+    right:14px;
+    width:174px;
+    padding:12px 12px 11px;
+    border-radius:10px;
+  }
+  .widget-eyebrow{font-size:7px}
+  .business-status{font-size:7px;padding:4px 6px}
+  .business-hours-time{font-size:19px;margin-top:8px}
+  .widget-subcopy{font-size:9px}
+  .widget-divider{margin:10px 0 9px}
+  .weather-location{font-size:8px}
+  .weather-main{gap:6px;margin-top:6px;min-height:28px}
+  .weather-symbol{font-size:20px}
+  .weather-temperature{font-size:23px}
+  .weather-description{font-size:9px}
+  .weather-range{font-size:8px;gap:9px;margin-top:5px}
+}
+@media(max-width:767px){
+  /* FLOOR GUIDE와 포인트센터를 동일한 단일 컬럼으로 전환 */
+  .floor-section{display:block;padding:58px 20px}
+  .floor-section .service-center-map{margin-top:30px;padding:11px}
+  .service-center-section{display:block;padding:58px 20px}
+  .service-center-copy h2{font-size:25px!important}
+  .service-intro{font-size:12px}
+  .service-center-map{margin-top:30px;padding:11px}
+
+  /* 모바일 상단: 로고 옆에 운영시간 + 날씨 아이콘/온도만 간결하게 표시 */
+  .hero-info-widget{
+    top:17px;
+    right:14px;
+    width:auto;
+    max-width:58vw;
+    padding:0;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:transparent;
+    border:0;
+    border-radius:0;
+    box-shadow:none;
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  .hero-business-info{flex:0 0 auto}
+  .hero-business-info .widget-label-row,
+  .widget-subcopy,
+  .widget-divider,
+  .hero-weather-info .widget-label-row,
+  .weather-description,
+  .weather-range{display:none!important}
+  .business-hours-time{
+    margin:0;
+    display:flex;
+    align-items:baseline;
+    font-size:10px;
+    letter-spacing:-.04em;
+  }
+  .business-hours-time .time-period{font-size:8px;margin-right:2px}
+  .business-hours-time .time-number{font-size:11px}
+  .business-hours-time i{font-size:9px;padding:0 2px}
+  .hero-weather-info{flex:0 0 auto}
+  .weather-main{display:flex;align-items:center;gap:3px;margin:0;min-height:0}
+  .weather-symbol{font-size:17px}
+  .weather-temperature{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-slide[data-type="image"].is-active .hero-media,
+  .hero-content.is-revealing{animation:none!important}
+  .hero-slide{transition:opacity .2s ease,visibility .2s ease}
+}
